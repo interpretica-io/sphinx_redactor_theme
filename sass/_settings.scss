@@ -1,16 +1,24 @@
 
-$black:         #000;
+// Palette — aligned with https://interpretica.io.
+// Deep brand blue, two animated-orb accents (purple + sky blue),
+// near-black foreground on a barely-tinted off-white surface.
+
+$black:         #0a0816;
 $mine-shaft:    #2a2a2a;
-$beast:         #666;
-$iron:          #aaa;
+$beast:         #4c4c5a;
+$iron:          #8a8a99;
 $silver:        #f0f0f0;
-$wild-sand:     #f8f8f8;
+$wild-sand:     #fafbff;
 $white:         #fff;
-$topo:          #ccc;
+$topo:          rgba(0, 0, 0, 0.06);
 $red:           #ff5252;
 $borraccino:    #139a43;
-$palette1:      #3f1263;
-$palette2:      #b80d57;
+$palette1:      #0000c0;            // brand primary (deep blue)
+$palette2:      rgb(168, 85, 247);  // accent purple — homepage orb
+$palette3:      rgb(59, 130, 246);  // accent blue — homepage orb
+
+$primary:       $palette1;
+$primary-hover: #1a1ae0;
 
 $tip:           $borraccino;
 $note:          $palette1;
@@ -24,6 +32,12 @@ $gutter2x: $gutter * 2;
 $gutter3x: $gutter * 3;
 $gutter4x: $gutter * 4;
 
+// radii — slightly rounded everything to echo the liquid-glass UI
+
+$radius-sm:  6px;
+$radius:    10px;
+$radius-lg: 16px;
+
 // screen size
 
 $screen-s:   580px;
@@ -31,10 +45,14 @@ $screen-m:   980px;
 $screen-l:  1280px;
 $screen-xl: 1680px;
 
-// Fonts
+// Fonts. interpretica.io self-hosts Bespoke Sans; for Sphinx docs
+// we use Inter as a close visual cousin (similar x-height,
+// geometric construction, identical numerals proportions),
+// available from Google Fonts so no asset shipping is needed.
 
-@import "https://fonts.googleapis.com/css?family=Roboto+Condensed:400,700|Roboto:400,400i,700,700i|Space+Mono:400,700";
+@import "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap";
 
-$main-font: "Roboto", sans-serif;
-$heading-font: "Roboto Condensed", sans-serif;
-$mono-font: "Space Mono", monospace;
+$main-font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI",
+            "Helvetica Neue", sans-serif;
+$heading-font: $main-font;
+$mono-font: "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace;
