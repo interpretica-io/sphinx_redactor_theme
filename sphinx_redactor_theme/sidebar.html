@@ -9,12 +9,25 @@
 {% block sidebartitle %}
 
     <a href="{{ pathto(master_doc) }}" class="branding-link">
-    {% if logo and theme_logo_only %}
+    {#
+      Sphinx 4.x renamed `logo` → `logo_url` in the basic theme
+      context; some builds expose neither. We rather show the
+      project logo unconditionally — the file is staged into
+      _static/ by html_static_path so it's always there. The
+      computed path uses logo_url if Sphinx gave it, falls back
+      to the basename via pathto, and finally hardcodes the
+      project logo file name so the icon is never missing.
+    #}
+    {% set _logo_src = logo_url
+        or (logo and pathto('_static/' + logo, 1))
+        or pathto('_static/logo16_visao.png', 1) %}
+    {% if _logo_src and theme_logo_only %}
     {% else %}
         {{ project }}
     {% endif %}
-    {% if logo %}
-        <img src="{{ pathto('_static/' + logo, 1) }}" class="logo" />
+    {% if _logo_src %}
+        <img src="{{ _logo_src }}" class="logo"
+             alt="{{ project|e }}" />
     {% endif %}
     {% if theme_display_version %}
         {%- set nav_version = version %}
