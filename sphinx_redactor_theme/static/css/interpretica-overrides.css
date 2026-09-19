@@ -246,6 +246,49 @@ h4 {
     margin: 0.25rem 0 0.75rem 1.5rem;
 }
 
+/*
+ * redactor.css was written when Sphinx marked a prose definition list
+ * with the class "docutils". It therefore gives every term of a
+ * `dl:not(.docutils)` the API-signature card: a flat #f8f8f8 slab with
+ * pink text. Sphinx 4 and later emit `<dl class="simple">` or a bare
+ * `<dl>` for prose, so a glossary of flags or packages became a row of
+ * white slabs, and on the dark page the term inside them was
+ * unreadable. Sphinx marks a real signature term `dt.sig`, so the card
+ * belongs to that term alone.
+ */
+.site-content dl:not(.docutils) > dt:not(.sig) {
+    background: none;
+    border: 0;
+    border-radius: 0;
+    padding: 0;
+    margin: 0.85rem 0 0.2rem;
+    color: var(--ip-gray-900);
+    font-weight: 600;
+    letter-spacing: normal;
+}
+
+.site-content dl:not(.docutils) > dd {
+    margin: 0.2rem 0 0.85rem 1.5rem;
+}
+
+/* The signature card: a surface tint that reads on both schemes. */
+.site-content dl:not(.docutils) > dt.sig {
+    background: var(--ip-gray-50);
+    border: 1px solid var(--ip-gray-200);
+    border-radius: var(--ip-radius-sm);
+    padding: 0.55rem 0.85rem;
+    margin: 1.25rem 0 0.6rem;
+    color: var(--ip-gray-900);
+    letter-spacing: normal;
+}
+
+/* A term that is only inline code keeps the code styling, and the
+ * term itself adds the weight. */
+.site-content dl > dt > code,
+.site-content dl > dt > .literal {
+    font-weight: 600;
+}
+
 code, pre, kbd, samp, tt,
 .site-content .literal,
 .site-content code,
@@ -304,6 +347,23 @@ code, pre, kbd, samp, tt,
     padding: 2rem 2.5rem;
     margin: 0;
     border-radius: 0;
+}
+
+/*
+ * Line length. The column grew with the window, so on a wide display
+ * one paragraph ran past 170 characters. Cap the measure of the text
+ * column. The breadcrumb bar and the footer keep the full width, so
+ * their divider lines still cross the page.
+ */
+.site-content > .container {
+    max-width: 64rem;
+}
+
+/* A table or a code block may use the full column. */
+.site-content > .container > table.docutils,
+.site-content > .container .wy-table-responsive,
+.site-content > .container > [class^="highlight"] {
+    max-width: 100%;
 }
 
 /* ─── Sidebar — wordmark + nav ──────────────────────────────── */
@@ -1140,6 +1200,24 @@ h5:hover .headerlink {
         background: rgba(255, 255, 255, 0.06);
         color: #e5e7eb;
         border-color: rgba(255, 255, 255, 0.08);
+    }
+
+    .site-content dl > dt,
+    .site-content dl:not(.docutils) > dt:not(.sig) {
+        color: #f3f4f6;
+    }
+
+    .site-content dl:not(.docutils) > dt.sig {
+        background: rgba(255, 255, 255, 0.04);
+        border-color: rgba(255, 255, 255, 0.08);
+        color: #f3f4f6;
+    }
+
+    .site-content dl:not(.docutils) > dt.sig .descname,
+    .site-content dl:not(.docutils) > dt.sig .sig-name,
+    .site-content dl:not(.docutils) > dt.sig .descclassname,
+    .site-content dl:not(.docutils) > dt.sig .sig-prename {
+        color: var(--ip-corp-d-light-gray);
     }
 
     .admonition {
