@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Sphinx ${{ matrix.sphinx }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # The version in Ubuntu 24.04, which the manuals build with.
+          - sphinx: "7.2.6"
+            python: "3.12"
+          - sphinx: "latest"
+            python: "3.13"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+
+      - name: Install Sphinx
+        run: |
+          if [ "${{ matrix.sphinx }}" = latest ] ; then
+            echo "SPHINX_REQ=sphinx" >> "$GITHUB_ENV"
+          else
+            echo "SPHINX_REQ=sphinx==${{ matrix.sphinx }}" >> "$GITHUB_ENV"
+          fi
+
+      - name: Install
+        run: python -m pip install "$SPHINX_REQ"
+
+      - name: Check
+        run: tools/check.sh
+
+      - name: Upload the site
+        if: matrix.sphinx == 'latest'
+        uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: _build/check/checkout
