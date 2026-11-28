@@ -6,6 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "interpretica-theme"
 dynamic = ["version"]
 description = "Sphinx theme for Interpretica documentation"
+readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE", "interpretica_theme/static/fonts/Inter-LICENSE.txt"]
 requires-python = ">=3.9"
