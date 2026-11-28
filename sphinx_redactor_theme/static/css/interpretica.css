@@ -1445,6 +1445,8 @@ span.highlighted,
     .scope-pill > span:first-of-type,
     .scope-pill > svg { display: none; }
     .scope-pill { margin-left: 0; padding: 4px 6px; }
+    /* Only the version is left at this width; without one, drop the pill. */
+    .scope-pill:not(:has(.branding-link__version)) { display: none; }
     .branding-link__version { background: none; }
     .site-searchform { max-width: none; }
     .site-searchform__kbd { display: none; }
