@@ -20,7 +20,7 @@ setup(
             '*.html',
             'static/css/*.css',
             'static/js/*.js',
-            'static/font/*.*'
+            'static/fonts/*.*'
         ]
     },
     entry_points={

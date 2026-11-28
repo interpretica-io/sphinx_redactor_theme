@@ -1,20 +1,21 @@
 <!DOCTYPE html>
-<html lang="en" >
+<html lang="{{ language or 'en' }}" data-content_root="{{ content_root if content_root is defined else pathto('', 1) }}">
 <head>
     <meta charset="utf-8">
     {{ metatags }}
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#090d1a" media="(prefers-color-scheme: dark)">
 
     {% block htmltitle %}
     <title>{{ title|striptags|e }}{{ titlesuffix }}</title>
     {% endblock %}
 
-    {% for stylesheet in styles %}
-    <link rel="stylesheet" href="{{ pathto('_static/' + stylesheet, 1) }}" type="text/css" />
-    {% endfor %}
+    <link rel="preload" href="{{ pathto('_static/fonts/inter-latin-wght-normal.woff2', 1) }}" as="font" type="font/woff2" crossorigin>
 
-    <link rel="stylesheet" href="{{ pathto('_static/pygments.css', 1) }}" type="text/css" />
-
+    {#- Sphinx >= 7 already lists the theme stylesheets (basic.css,
+        css/interpretica.css) and pygments{,_dark}.css in css_files. #}
     {% for cssfile in css_files %}
     {{ css_tag(cssfile) }}
     {% endfor %}
@@ -22,6 +23,10 @@
     {% for cssfile in extra_css_files %}
     {{ css_tag(cssfile) }}
     {% endfor %}
+
+    {%- if favicon_url %}
+    <link rel="icon" href="{{ favicon_url|e }}"/>
+    {%- endif %}
 
     {%- block linktags %}
         {%- if hasdoc('about') %}
@@ -50,110 +55,84 @@
     {%- block extrahead %} {% endblock %}
 </head>
 
-<body role="document">
+{#- "On this page" is only worth showing when the page has more than
+    one section; this mirrors the RTD theme's display_toc rule. #}
+{%- set display_toc = toc and toc.count('<li') > 1 and pagename != 'search' and pagename != 'genindex' %}
+
+<body role="document" class="{% if display_toc %}has-toc{% endif %}">
+    <a class="skip-link" href="#main-content">{{ _('Skip to content') }}</a>
     {% block extrabody %} {% endblock %}
 
-    {% include "sidebar.html" %}
+    {% include "header.html" %}
 
-    <main class="site-main" role="main">
-        {% include "breadcrumbs.html" %}
-        <section class="site-content">
-            <div class="container">
-                {% block body %}{% endblock %}
-            </div>
+    <div class="site-shell">
+        {% include "sidebar.html" %}
+        <div class="site-backdrop" id="js-backdrop" aria-hidden="true"></div>
 
-        </section>
+        <div class="site-main">
+            {% include "breadcrumbs.html" %}
 
-        {% if next or prev %}
-            <nav class="site-bottom-navigation" role="navigation">
-            {% if next %}
-                <a href="{{ next.link|e }}" class="btn btn--primary btn--next right"
-                    title="{{ next.title|striptags|e }}" accesskey="n">
-                    Next
+            {#- role="main" scopes Sphinx search snippets to the page body. #}
+            <main class="site-content" role="main" id="main-content">
+                <div class="container">
+                    {% block body %}{% endblock %}
+                </div>
+            </main>
+
+            {% if next or prev %}
+            <nav class="site-bottom-navigation" role="navigation" aria-label="{{ _('Pagination') }}">
+                {% if prev %}
+                <a href="{{ prev.link|e }}" class="pager pager--prev" accesskey="p" rel="prev">
+                    <span class="pager__label">
+                        <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        {{ _('Previous') }}
+                    </span>
+                    <span class="pager__title">{{ prev.title|striptags|e }}</span>
                 </a>
-            {% endif %}
-            {% if prev %}
-                <a href="{{ prev.link|e }}" class="btn btn--primary btn--prev"
-                    title="{{ prev.title|striptags|e }}" accesskey="p">
-                    Previous
-                </a>
-            {% endif %}
-            </nav>
-        {% endif %}
-
-        {% block breadcrumbs_aside %}
-            <div class="source-link">
-            {% if pagename != "search" %}
-                {% if display_github %}
-                    {% if check_meta and 'github_url' in meta %}
-                        <!-- User defined GitHub URL -->
-                        <a href="{{ meta['github_url'] }}">
-                            <i class="mdi mdi-github-circle"></i>
-                            Edit on GitHub
-                        </a>
-                    {% else %}
-                        <a href="https://{{ github_host|default("github.com") }}/{{ github_user }}/{{ github_repo }}/blob/{{ github_version }}{{ conf_py_path }}{{ pagename }}{{ suffix }}">
-                            <i class="mdi mdi-github-circle"></i>
-                            Edit on GitHub
-                        </a>
-                    {% endif %}
-                {% elif display_bitbucket %}
-                    {% if check_meta and 'bitbucket_url' in meta %}
-                        <!-- User defined Bitbucket URL -->
-                        <a href="{{ meta['bitbucket_url'] }}">
-                            <i class="mdi mdi-bitbucket"></i>
-                            Edit on Bitbucket
-                        </a>
-                    {% else %}
-                        <a href="https://bitbucket.org/{{ bitbucket_user }}/{{ bitbucket_repo }}/src/{{ bitbucket_version}}{{ conf_py_path }}{{ pagename }}{{ suffix }}">
-                            <i class="mdi mdi-bitbucket"></i>
-                            Edit on Bitbucket
-                        </a>
-                    {% endif %}
-                {% elif show_source and source_url_prefix %}
-                    <a href="{{ source_url_prefix }}{{ pagename }}{{ suffix }}">
-                        <i class="mdi mdi-code-tags"></i>
-                        View page source
-                    </a>
-                {% elif show_source and has_source and sourcename %}
-                    <a href="{{ pathto('_sources/' + sourcename, true)|e }}" rel="nofollow">
-                        <i class="mdi mdi-code-tags"></i>
-                        View page source
-                    </a>
+                {% else %}
+                <span class="pager pager--empty" aria-hidden="true"></span>
                 {% endif %}
+                {% if next %}
+                <a href="{{ next.link|e }}" class="pager pager--next" accesskey="n" rel="next">
+                    <span class="pager__label">
+                        {{ _('Next') }}
+                        <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </span>
+                    <span class="pager__title">{{ next.title|striptags|e }}</span>
+                </a>
+                {% endif %}
+            </nav>
             {% endif %}
+
+            {% block breadcrumbs_aside %}
+            {% include "sourcelink.html" %}
+            {% endblock %}
+
+            {% include "footer.html" %}
+        </div>
+
+        {% if display_toc %}
+        <aside class="site-toc" aria-label="{{ _('On this page') }}">
+            <div class="site-toc__inner">
+                <p class="site-toc__title">{{ _('On this page') }}</p>
+                <nav class="site-toc__nav" id="js-page-toc">
+                    {{ toc }}
+                </nav>
+                <a href="#" class="site-toc__top">
+                    <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3 10l5-5 5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    {{ _('Back to top') }}
+                </a>
             </div>
-        {% endblock %}
+        </aside>
+        {% endif %}
+    </div>
 
-
-
-    </main>
-
-    {% include "footer.html" %}
     {% include "versions.html" %}
 
-    {% if sphinx_version >= "1.8.0" %}
-      <script type="text/javascript" id="documentation_options" data-url_root="{{ pathto('', 1) }}" src="{{ pathto('_static/documentation_options.js', 1) }}"></script>
-      {%- for scriptfile in script_files %}
-        {{ js_tag(scriptfile) }}
-      {%- endfor %}
-    {% else %}
-    <script type="text/javascript">
-        var DOCUMENTATION_OPTIONS = {
-            URL_ROOT:'{{ url_root }}',
-            VERSION:'{{ release|e }}',
-            LANGUAGE:'{{ language }}',
-            COLLAPSE_INDEX:false,
-            FILE_SUFFIX:'{{ '' if no_search_suffix else file_suffix }}',
-            HAS_SOURCE:  {{ has_source|lower }},
-            SOURCELINK_SUFFIX: '{{ sourcelink_suffix }}'
-        };
-    </script>
-{%- for scriptfile in script_files %}
-    <script type="text/javascript" src="{{ pathto(scriptfile, 1) }}"></script>
-{%- endfor %}
-    {% endif %}
-    <script type="text/javascript" src="{{ pathto('_static/js/theme-min.js', 1) }}"></script>
+    {%- for scriptfile in script_files %}
+    {{ js_tag(scriptfile) }}
+    {%- endfor %}
+    <script type="text/javascript" src="{{ pathto('_static/js/interpretica.js', 1) }}"></script>
 {%- block footer %} {% endblock %}
 </body>
 </html>

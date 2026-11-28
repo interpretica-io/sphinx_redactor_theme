@@ -1,0 +1,35 @@
+{% if page_source_suffix %}{% set suffix = page_source_suffix %}{% else %}{% set suffix = source_suffix %}{% endif %}
+{% set check_meta = meta is defined and meta is not none %}
+{% set _href = None %}
+{% set _label = None %}
+{% if pagename != "search" %}
+    {% if display_github or (check_meta and 'github_url' in meta) %}
+        {% if check_meta and 'github_url' in meta %}
+            {% set _href = meta['github_url'] %}
+        {% else %}
+            {% set _href = "https://" ~ (github_host|default("github.com")) ~ "/" ~ github_user ~ "/" ~ github_repo ~ "/blob/" ~ github_version ~ conf_py_path ~ pagename ~ suffix %}
+        {% endif %}
+        {% set _label = _('Edit on GitHub') %}
+    {% elif display_bitbucket or (check_meta and 'bitbucket_url' in meta) %}
+        {% if check_meta and 'bitbucket_url' in meta %}
+            {% set _href = meta['bitbucket_url'] %}
+        {% else %}
+            {% set _href = "https://bitbucket.org/" ~ bitbucket_user ~ "/" ~ bitbucket_repo ~ "/src/" ~ bitbucket_version ~ conf_py_path ~ pagename ~ suffix %}
+        {% endif %}
+        {% set _label = _('Edit on Bitbucket') %}
+    {% elif show_source and source_url_prefix %}
+        {% set _href = source_url_prefix ~ pagename ~ suffix %}
+        {% set _label = _('View page source') %}
+    {% elif show_source and has_source and sourcename %}
+        {% set _href = pathto('_sources/' + sourcename, true) %}
+        {% set _label = _('View page source') %}
+    {% endif %}
+{% endif %}
+{% if _href %}
+<div class="source-link">
+    <a href="{{ _href|e }}" rel="nofollow">
+        <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M5.5 4 2 8l3.5 4M10.5 4 14 8l-3.5 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        {{ _label }}
+    </a>
+</div>
+{% endif %}

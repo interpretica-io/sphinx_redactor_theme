@@ -1,60 +1,20 @@
-
-<a href="#" id="js-navigation-toggle" class="navigation-toggle">
-    <i class="mdi mdi-menu"></i><i class="mdi mdi-close"></i>
-</a>
-
-<section class="site-sidebar">
-
+<aside class="site-sidebar" id="js-sidebar" aria-label="{{ _('Documentation') }}">
 <nav>
-{% block sidebartitle %}
-
-    <a href="{{ pathto(master_doc) }}" class="branding-link">
-    {#
-      Sphinx 4.x renamed `logo` → `logo_url` in the basic theme
-      context; some builds expose neither. We rather show the
-      project logo unconditionally — the file is staged into
-      _static/ by html_static_path so it's always there. The
-      computed path uses logo_url if Sphinx gave it, falls back
-      to the basename via pathto, and finally hardcodes the
-      project logo file name so the icon is never missing.
-    #}
-    {% set _logo_src = logo_url
-        or (logo and pathto('_static/' + logo, 1))
-        or pathto('_static/logo16_visao.png', 1) %}
-    {% if _logo_src and theme_logo_only %}
-    {% else %}
-        {{ project }}
-    {% endif %}
-    {% if _logo_src %}
-        <img src="{{ _logo_src }}" class="logo"
-             alt="{{ project|e }}" />
-    {% endif %}
-    {% if theme_display_version %}
-        {%- set nav_version = version %}
-        {% if READTHEDOCS and current_version %}
-            {%- set nav_version = current_version %}
-        {% endif %}
-        {% if nav_version %}
-            <span class="branding-link__version">
-                {{ nav_version }}
-            </span>
-        {% endif %}
-    {% endif %}
-    </a>
-
-    {% include "searchbox.html" %}
-{% endblock %}
-
 {% block menu %}
     <section class="site-nav">
-    {% set toctree = toctree(maxdepth=theme_navigation_depth, collapse=True, includehidden=True) %}
+    {% set toctree = toctree(maxdepth=theme_navigation_depth|int, collapse=theme_collapse_navigation|tobool, includehidden=True, titles_only=True) %}
     {% if toctree %}
         {{ toctree }}
     {% else %}
-        <div>{{ toc }}</div>
+        <div class="local-toc">{{ toc }}</div>
     {% endif %}
     </section>
 {% endblock %}
-</nav>
 
-</section>
+{%- if hasdoc('genindex') %}
+    <div class="site-nav__extra">
+        <a href="{{ pathto('genindex') }}">{{ _('Index') }}</a>
+    </div>
+{%- endif %}
+</nav>
+</aside>

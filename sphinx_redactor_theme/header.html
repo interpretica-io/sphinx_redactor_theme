@@ -1,0 +1,56 @@
+<header class="site-header">
+    <div class="site-header__inner">
+        <button type="button" id="js-navigation-toggle" class="navigation-toggle"
+                aria-label="{{ _('Toggle navigation') }}" aria-controls="js-sidebar" aria-expanded="false">
+            <svg class="navigation-toggle__open" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            <svg class="navigation-toggle__close" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </button>
+
+        {% block sidebartitle %}
+        <a href="{{ pathto(master_doc) }}" class="branding-link">
+        {#
+          Sphinx 4.x renamed `logo` -> `logo_url` in the basic theme
+          context; some builds expose neither. The computed path uses
+          logo_url if Sphinx gave it, falls back to the basename via
+          pathto, and finally hardcodes the project logo file name so
+          the icon is never missing.
+        #}
+        {% set _logo_src = logo_url
+            or (logo and pathto('_static/' + logo, 1))
+            or pathto('_static/logo16_visao.png', 1) %}
+        {% if _logo_src %}
+            <img src="{{ _logo_src }}" class="logo" alt="{{ project|e }}" />
+        {% endif %}
+        {% if not (_logo_src and theme_logo_only) %}
+            <span class="branding-link__name">{{ project }}</span>
+        {% endif %}
+        </a>
+        {#- The Midair "All workspaces" pill, here naming the docs and version. #}
+        {%- set nav_version = version %}
+        {% if READTHEDOCS and current_version %}{%- set nav_version = current_version %}{% endif %}
+        <a href="{{ pathto(master_doc) }}" class="scope-pill">
+            <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M8 2 1.5 5.2 8 8.4l6.5-3.2L8 2Z M1.5 8.2 8 11.4l6.5-3.2 M1.5 11 8 14.2l6.5-3.2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+            <span>{{ _('Docs') }}</span>
+            {% if theme_display_version and nav_version %}
+            <span class="branding-link__version">{{ nav_version }}</span>
+            {% endif %}
+        </a>
+        {% endblock %}
+
+        <div class="site-header__search">
+            {% include "searchbox.html" %}
+        </div>
+
+        <nav class="site-header__links" aria-label="{{ _('External') }}">
+            {% if theme_homepage_url %}
+            <a href="{{ theme_homepage_url }}" class="site-header__link">
+                {{ theme_homepage_label }}
+                <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M6 4h6v6M12 4 4 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            {% endif %}
+            {% if theme_cta_url %}
+            <a href="{{ theme_cta_url }}" class="btn btn--pill">{{ theme_cta_label }}</a>
+            {% endif %}
+        </nav>
+    </div>
+</header>

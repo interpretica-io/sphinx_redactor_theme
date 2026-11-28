@@ -1,44 +1,29 @@
 <footer class="site-footer">
-<div class="container">
-
-    <div role="contentinfo">
-        <p>
+    <div class="site-footer__meta" role="contentinfo">
         {%- if show_copyright %}
+        <span>
             {%- if hasdoc('copyright') %}
-                {% trans path=pathto('copyright'), copyright=copyright|e %}&copy;
-                <a href="{{ path }}">Copyright</a> {{ copyright }}.{% endtrans %}
+                &copy; <a href="{{ pathto('copyright') }}">{{ copyright|e }}</a>
             {%- else %}
-                {% trans copyright=copyright|e %}&copy; Copyright {{ copyright }}.{% endtrans %}
+                &copy; {{ copyright|e }}
             {%- endif %}
+        </span>
         {%- endif %}
 
         {%- if build_id and build_url %}
-            {% trans build_url=build_url, build_id=build_id %}
-            <span class="build">
-                Build
-                <a href="{{ build_url }}">{{ build_id }}</a>.
-            </span>
-            {% endtrans %}
+        <span class="build">{{ _('Build') }} <a href="{{ build_url }}">{{ build_id }}</a></span>
         {%- elif commit %}
-            {% trans commit=commit %}
-            <span class="commit">
-                Revision <code>{{ commit }}</code>.
-            </span>
-            {% endtrans %}
+        <span class="commit">{{ _('Revision') }} <code>{{ commit }}</code></span>
         {%- elif last_updated %}
-            {% trans last_updated=last_updated|e %}Last updated on {{ last_updated }}.{% endtrans %}
+        <span>{% trans last_updated=last_updated|e %}Last updated {{ last_updated }}{% endtrans %}</span>
         {%- endif %}
-        </p>
     </div>
 
     {%- if show_sphinx %}
-        {% trans %}<p>Built with <a href="http://sphinx-doc.org/">Sphinx</a> using a
-        <a href="https://github.com/testthedocs/sphinx_redactor_theme">theme</a>
-        provided by <a href="https://testthedocs.org">TestTheDocs</a>{% endtrans %}.
+    <div class="site-footer__credit">
+        {% trans %}Built with <a href="https://www.sphinx-doc.org/">Sphinx</a>{% endtrans %}
+    </div>
     {%- endif %}
 
     {%- block extrafooter %} {% endblock %}
-
-</div>
 </footer>
-

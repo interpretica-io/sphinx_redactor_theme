@@ -1,35 +1,13 @@
-{% if page_source_suffix %}
-{% set suffix = page_source_suffix %}
-{% else %}
-{% set suffix = source_suffix %}
-{% endif %}
-
-{% if meta is defined and meta is not none %}
-{% set check_meta = True %}
-{% else %}
-{% set check_meta = False %}
-{% endif %}
-
-{% if check_meta and 'github_url' in meta %}
-{% set display_github = True %}
-{% endif %}
-
-{% if check_meta and 'bitbucket_url' in meta %}
-{% set display_bitbucket = True %}
-{% endif %}
-
-<nav class="site-breadcrumbs">
-    <ul>
+<nav class="site-breadcrumbs" aria-label="{{ _('Breadcrumbs') }}">
+    <ol>
     {% block breadcrumbs %}
-        <li>
-            <a href="{{ pathto(master_doc) }}">Documentation</a> /
-        </li>
+        <li><a href="{{ pathto(master_doc) }}">{{ _('Documentation') }}</a></li>
         {% for doc in parents %}
-        <li>
-            <a href="{{ doc.link|e }}">{{ doc.title }}</a> /
-        </li>
+        <li><a href="{{ doc.link|e }}">{{ doc.title }}</a></li>
         {% endfor %}
-        <li class="site-breadcrumbs__leaf">{{ title }}</li>
+        {% if pagename != master_doc %}
+        <li class="site-breadcrumbs__leaf" aria-current="page">{{ title|striptags|e }}</li>
+        {% endif %}
     {% endblock %}
-    </ul>
+    </ol>
 </nav>
