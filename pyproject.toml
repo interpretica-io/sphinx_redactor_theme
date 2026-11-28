@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "interpretica-theme"
+dynamic = ["version"]
+description = "Sphinx theme for Interpretica documentation"
+license = "MIT"
+license-files = ["LICENSE", "interpretica_theme/static/fonts/Inter-LICENSE.txt"]
+requires-python = ">=3.9"
+dependencies = ["sphinx>=7.2"]
+classifiers = [
+    "Framework :: Sphinx",
+    "Framework :: Sphinx :: Theme",
+    "Programming Language :: Python :: 3",
+    "Topic :: Documentation :: Sphinx",
+]
+
+[project.urls]
+Homepage = "https://github.com/interpretica-io/sphinx_redactor_theme"
+
+[project.entry-points."sphinx.html_themes"]
+interpretica_theme = "interpretica_theme"
+
+[tool.setuptools.packages.find]
+include = ["interpretica_theme", "interpretica_theme.*"]
+
+[tool.setuptools.dynamic]
+version = { attr = "interpretica_theme.__version__" }
+
+[tool.setuptools.package-data]
+interpretica_theme = [
+    "theme.conf",
+    "*.html",
+    "static/css/*.css",
+    "static/js/*.js",
+    "static/fonts/*",
+]
