@@ -66,6 +66,7 @@
     --line-soft:      rgba(15, 23, 42, .05);
 
     --panel-bg:       rgba(255, 255, 255, .45);
+    --drawer-bg:      rgba(255, 255, 255, .96);
     --panel-border:   rgba(17, 24, 39, .06);
     --branch:         rgba(75, 85, 99, .18);
 
@@ -121,7 +122,8 @@
         --line:           rgba(148, 163, 184, .16);
         --line-soft:      rgba(55, 65, 81, .3);
 
-        --panel-bg:       rgba(0, 0, 0, .12);
+        --panel-bg:       rgba(3, 6, 16, .42);
+        --drawer-bg:      rgba(9, 13, 26, .97);
         --panel-border:   rgba(255, 255, 255, .06);
         --branch:         rgba(156, 163, 175, .18);
 
@@ -1410,7 +1412,7 @@ span.highlighted,
         height: calc(100dvh - 78px);
         max-height: none;
         margin: 0;
-        background: var(--raised-bg);
+        background: var(--drawer-bg);
         box-shadow: 0 2px 4px rgba(0, 0, 0, .3), 0 12px 28px -14px rgba(0, 0, 0, .6);
         transform: translateX(calc(-100% - 24px));
         visibility: hidden;
