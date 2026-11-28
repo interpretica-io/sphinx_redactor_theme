@@ -1,7 +1,9 @@
-Long Sticky Nav
-===============
+=========
+Long page
+=========
 
-This section demonstrates how the 'sticky_navigation' setting behaves when the menu is very long.  When this section is selected, it will make the menu and the main area scroll when you are at the top of the page.
+Many sections, to check the *On this page* column and its scroll-spy
+on a page longer than the screen.
 
 
 Example Menu 1

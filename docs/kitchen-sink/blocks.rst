@@ -1,22 +1,9 @@
-.. Sphinx JAST theme demo documentation master file, created by carloratm
-   You can adapt this file completely to your liking, but it should at least
-   contain the root `toctree` directive.
+======================
+Code, boxes and images
+======================
 
-=================================================
-Demo Docs
-=================================================
-
-:Page Status: Incomplete
-:Last Reviewed: 2017-07-25
-
-Contents:
-
-.. toctree::
-    :maxdepth: 2
-    :caption: Overview
-
-    demo
-
+:Page Status: Complete
+:Last Reviewed: 2026-11-28
 
 Optional parameter args
 -----------------------
@@ -79,7 +66,7 @@ Sidebar
 
 .. sidebar:: Ch'ien / The Creative
 
-    .. image:: static/yi_jing_01_chien.jpg
+    .. image:: ../_static/yi_jing_01_chien.jpg
 
     *Above* CH'IEN THE CREATIVE, HEAVEN
 
@@ -96,7 +83,7 @@ Code with Sidebar
 
     With a sidebar on the right.
 
-.. literalinclude:: test_py_module/test.py
+.. literalinclude:: ../example/hats.py
     :language: python
     :linenos:
     :lines: 1-40
@@ -134,16 +121,15 @@ because a library called `Docutils`_ was able to parse the reST and use a
 If I type ````an inline literal```` it will wrap it in ``<tt>``. You can
 see more details on the `Inline Markup`_ on the Docutils homepage.
 
-Also with ``sphinx.ext.autodoc``, which I use in the demo, I can link to
-:class:`test_py_module.test.Foo`. It will link you right my code
+Also with ``sphinx.ext.autodoc``, which this site uses, I can link to
+:class:`example.hats.Foo`. It will link you right my code
 documentation for it.
 
 .. _reStructuredText: http://docutils.sourceforge.net/rst.html
 .. _Docutils: http://docutils.sourceforge.net/
 .. _Inline Markup: http://docutils.sourceforge.net/docs/ref/rst/restructuredtext.html#inline-markup
 
-.. note:: Every other line in this table will have white text on a white background.
-            This is bad.
+.. note:: A table inside a note.
 
     +---------+
     | Example |
@@ -164,9 +150,9 @@ Emphasized lines with line numbers
 
    def some_function():
        interesting = False
-       print 'This line is highlighted.'
-       print 'This one is not...'
-       print '...but this one is.'
+       print('This line is highlighted.')
+       print('This one is not...')
+       print('...but this one is.')
 
 
 Citation
@@ -181,15 +167,14 @@ Here I am making a citation [1]_, another [2]_ and another [3]_
 
 .. [3] This citation will have two backlinks.
 
-======
 Images
 ======
 
-.. figure:: static/yi_jing_01_chien.jpg
+.. figure:: ../_static/yi_jing_01_chien.jpg
 
     This is a caption for a figure.
 
 Download links
 ==============
 
-:download:`This long long long long long long long long long long long long long long long download link should be blue with icon, and should wrap white-spaces <static/yi_jing_01_chien.jpg>`
+:download:`This long long long long long long long long long long long long long long long download link should be blue with icon, and should wrap white-spaces <../_static/yi_jing_01_chien.jpg>`

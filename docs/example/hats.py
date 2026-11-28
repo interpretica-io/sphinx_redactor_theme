@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Test Module for sphinx_rtd_theme."""
+"""An example module for the API page of the kitchen sink."""
 
 
 class Foo:
@@ -18,7 +18,7 @@ class Foo:
     It's common for programmers to give a code example inside of their
     docstring::
 
-        from test_py_module import Foo
+        from example.hats import Foo
 
         myclass = Foo()
         myclass.dothismethod('with this argument')
