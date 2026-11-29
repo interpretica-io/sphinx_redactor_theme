@@ -15,9 +15,15 @@
     <link rel="preload" href="{{ pathto('_static/fonts/inter-latin-wght-normal.woff2', 1) }}" as="font" type="font/woff2" crossorigin>
 
     {#- Sphinx >= 7 already lists the theme stylesheets (basic.css,
-        css/interpretica.css) and pygments{,_dark}.css in css_files. #}
+        css/interpretica.css) and pygments{,_dark}.css in css_files.
+        doxyrest's extension always adds doxyrest-pygments.css: a light
+        palette marked !important (black names, dark-red keywords) that
+        wins over pygments_dark.css and makes dark code unreadable. The
+        theme ships its own light and dark pygments styles, so skip it. #}
     {% for cssfile in css_files %}
+    {%- if not (cssfile.filename|default(cssfile)|string).endswith('doxyrest-pygments.css') %}
     {{ css_tag(cssfile) }}
+    {%- endif %}
     {% endfor %}
 
     {% for cssfile in extra_css_files %}
